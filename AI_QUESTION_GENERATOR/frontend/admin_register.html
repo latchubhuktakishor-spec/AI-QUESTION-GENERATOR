@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration — AI Question Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/index.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/teacher_login.html">Teacher Login</a>
+                <a href="/admin_login.html">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <span class="auth-badge badge-purple">Protected Setup</span>
+            <h1>Admin Registration</h1>
+            <p class="subtitle">Create an administrator account to upload and manage syllabus and previous-year papers.</p>
+
+            <div id="adminSetupBanner" class="alert alert-info hidden"></div>
+            <div id="alertBox" class="hidden"></div>
+
+            <form id="adminRegisterForm" novalidate>
+                <div class="form-group">
+                    <label for="adminName">Admin Name</label>
+                    <input type="text" id="adminName" class="form-control" placeholder="e.g., Prof. Rajesh Kumar" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminEmail">Email</label>
+                    <input type="email" id="adminEmail" class="form-control" placeholder="e.g., admin@college.edu" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" class="form-control" placeholder="3-30 characters (letters, numbers, _)" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" class="form-control" placeholder="Minimum 6 characters" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="adminConfirmPassword">Confirm Password</label>
+                    <input type="password" id="adminConfirmPassword" class="form-control" placeholder="Re-enter your password" required autocomplete="new-password">
+                </div>
+                <div class="form-group hidden" id="adminCodeGroup">
+                    <label for="adminCode">Admin Authorization Code</label>
+                    <input type="password" id="adminCode" class="form-control" placeholder="Enter the authorization code from Flask terminal">
+                    <span class="form-hint">Required because an administrator already exists. Prevents unauthorized admin signups.</span>
+                </div>
+                <button type="submit" id="adminRegisterBtn" class="btn btn-purple btn-block">Register Administrator</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="/admin_login.html" class="btn btn-outline-purple btn-block">Back to Admin Login</a>
+                <a href="/index.html" class="btn btn-secondary btn-block">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>AI Question Generator</strong> — Protected Administrator Registration</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

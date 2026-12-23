@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard — AI Question Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/dashboard.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/dashboard.html" class="active">Dashboard</a>
+                <a href="/generate.html">Generate Question Paper</a>
+                <a href="#myPapersSection">My Papers</a>
+                <button type="button" class="nav-btn nav-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="alertBox" class="hidden"></div>
+
+        <!-- Welcome Header -->
+        <div class="page-header">
+            <div>
+                <span class="auth-badge badge-blue">Teacher Dashboard</span>
+                <h1 id="welcomeHeading">Welcome back!</h1>
+                <p>View available subjects and manage your generated examination question papers.</p>
+            </div>
+            <a href="/generate.html" class="btn btn-gradient btn-lg">+ Generate Question Paper</a>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid-3 mb-3">
+            <div class="stat-card">
+                <div class="stat-label">Available Subjects</div>
+                <div class="stat-value" id="statSubjects">0</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-label">Generated Question Papers</div>
+                <div class="stat-value" id="statPapers">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Subjects Ready to Generate</div>
+                <div class="stat-value" id="statReadySubjects">0</div>
+            </div>
+        </div>
+
+        <!-- Available Subjects -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Available Subjects</h2>
+                <a href="/generate.html" class="btn btn-outline btn-sm">Go to Generator</a>
+            </div>
+            <div id="subjectsContainer" class="table-responsive">
+                <div class="empty-state">Loading subjects...</div>
+            </div>
+        </section>
+
+        <!-- Recently Generated / My Papers -->
+        <section class="card" id="myPapersSection">
+            <div class="card-header">
+                <h2>My Generated Papers</h2>
+                <span class="text-muted" id="papersCountLabel"></span>
+            </div>
+            <div id="myPapersContainer" class="table-responsive">
+                <div class="empty-state">Loading your generated papers...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><strong>AI Question Generator</strong> — Teacher Portal (Rule-Based Question Analysis)</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

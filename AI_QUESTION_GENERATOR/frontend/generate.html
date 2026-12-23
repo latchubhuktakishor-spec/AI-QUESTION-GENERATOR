@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Question Paper — AI Question Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/dashboard.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/generate.html" class="active">Generate Question Paper</a>
+                <a href="/dashboard.html#myPapersSection">My Papers</a>
+                <button type="button" class="nav-btn nav-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <span class="auth-badge badge-purple">Rule-Based Paper Generator</span>
+                <h1>Generate Question Paper</h1>
+                <p>Select academic details to automatically calculate equal unit-wise marks distribution and assemble questions from previous-year papers.</p>
+            </div>
+            <a href="/dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+
+        <div id="alertBox" class="hidden"></div>
+
+        <!-- Generator Form -->
+        <form id="generatePaperForm">
+            <!-- Section A: Academic Details -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Section A: Academic Details</h2>
+                    <span class="text-muted">Units load automatically from the subject's syllabus</span>
+                </div>
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="genCollege">College</label>
+                        <select id="genCollege" class="form-control" required>
+                            <option value="">-- All Colleges --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="genBranch">Branch</label>
+                        <select id="genBranch" class="form-control" required>
+                            <option value="">-- All Branches --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="genAcademicYear">Academic Year</label>
+                        <select id="genAcademicYear" class="form-control" required>
+                            <option value="">-- All Years --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="genSemester">Semester</label>
+                        <select id="genSemester" class="form-control" required>
+                            <option value="">-- All Semesters --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="genSubject">Subject</label>
+                        <select id="genSubject" class="form-control" required>
+                            <option value="">-- Select Subject --</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="subjectSyllabusInfo" class="hidden alert alert-info mt-1"></div>
+            </div>
+
+            <!-- Section B & C: Exam Settings & Selection -->
+            <div class="grid-2 mt-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Section B: Examination Settings</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="genExamType">Examination Type</label>
+                        <select id="genExamType" class="form-control" required>
+                            <option value="Mid">Mid</option>
+                            <option value="Semester" selected>Semester</option>
+                            <option value="Internal">Internal</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="genTotalMarks">Total Marks</label>
+                            <select id="genTotalMarks" class="form-control" required>
+                                <option value="25">25</option>
+                                <option value="50" selected>50</option>
+                                <option value="60">60</option>
+                                <option value="70">70</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="genDuration">Exam Duration</label>
+                            <select id="genDuration" class="form-control" required>
+                                <option value="1 Hour">1 Hour</option>
+                                <option value="2 Hours">2 Hours</option>
+                                <option value="3 Hours" selected>3 Hours</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Section C: Question Selection</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="genSelectionMode">Question Selection Mode</label>
+                        <select id="genSelectionMode" class="form-control" required>
+                            <option value="Most Repeated Questions">Most Repeated Questions</option>
+                            <option value="Recent Previous-Year Questions">Recent Previous-Year Questions</option>
+                            <option value="Mixed Questions">Mixed Questions</option>
+                        </select>
+                        <span class="form-hint">Uses rule-based frequency counting and exam-year ranking (no external AI API).</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="genDifficulty">Difficulty</label>
+                        <select id="genDifficulty" class="form-control" required>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                            <option value="Mixed" selected>Mixed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equal Unit-Wise Marks Distribution Table -->
+            <div class="card mt-2">
+                <div class="card-header">
+                    <h2>Equal Unit-Wise Marks Distribution</h2>
+                    <span id="distributionBadge" class="auth-badge badge-blue">Select a subject to calculate</span>
+                </div>
+                <div id="distributionTableContainer" class="table-responsive">
+                    <div class="empty-state">Select a subject and total marks above to preview the exact unit-wise distribution.</div>
+                </div>
+                <div class="mt-2" style="display: flex; justify-content: flex-end;">
+                    <button type="submit" id="generateBtn" class="btn btn-gradient btn-lg">Generate Question Paper</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Generated Question Paper Preview -->
+        <section id="paperPreviewSection" class="card mt-3 hidden">
+            <div class="card-header">
+                <div>
+                    <h2>Generated Question Paper Preview</h2>
+                    <span class="text-muted" id="analysisMethodLabel">Rule-Based Analysis (Keyword Matching &amp; Frequency Counting)</span>
+                </div>
+                <div class="btn-group">
+                    <button type="button" id="regeneratePaperBtn" class="btn btn-outline-purple btn-sm">Regenerate Paper</button>
+                    <button type="button" id="saveEditsBtn" class="btn btn-primary btn-sm">Save &amp; Validate Marks</button>
+                    <button type="button" id="downloadPdfBtn" class="btn btn-gradient btn-sm">Download PDF</button>
+                </div>
+            </div>
+
+            <div id="paperWarningsBox" class="hidden"></div>
+            <div id="paperValidationBox" class="hidden"></div>
+
+            <div id="paperPreviewContent" class="paper-preview-box"></div>
+        </section>
+    </main>
+
+    <!-- Edit Question Modal -->
+    <div id="editQuestionModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Edit Question</h3>
+                <button type="button" class="modal-close" data-close-modal="editQuestionModal">&times;</button>
+            </div>
+            <div id="editQuestionAlert" class="hidden"></div>
+            <input type="hidden" id="editUnitIdx">
+            <input type="hidden" id="editQIdx">
+
+            <div class="form-group">
+                <label for="replaceFromBankSelect">Or Replace with Another Question from This Same Unit</label>
+                <select id="replaceFromBankSelect" class="form-control">
+                    <option value="">-- Keep current question / edit manually --</option>
+                </select>
+                <span class="form-hint">Only real previous-year questions belonging to this unit are listed.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="editQuestionText">Question Text</label>
+                <textarea id="editQuestionText" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="editQuestionMarks">Marks</label>
+                    <input type="number" id="editQuestionMarks" class="form-control" min="1" max="50">
+                </div>
+                <div class="form-group">
+                    <label for="editQuestionDifficulty">Difficulty</label>
+                    <select id="editQuestionDifficulty" class="form-control">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="editQuestionModal">Cancel</button>
+                <button type="button" id="applyQuestionEditBtn" class="btn btn-primary">Apply Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>AI Question Generator</strong> — Equal Unit-Wise Marks Distribution &amp; ReportLab PDF Export</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — AI Question Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/index.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/teacher_login.html">Teacher Login</a>
+                <a href="/admin_login.html" class="active">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <span class="auth-badge badge-purple">Administrator Portal</span>
+            <h1>Admin Login</h1>
+            <p class="subtitle">Authorized administrators only. Manage syllabus PDFs and previous-year question papers.</p>
+
+            <div id="alertBox" class="hidden"></div>
+
+            <form id="adminLoginForm" novalidate>
+                <div class="form-group">
+                    <label for="adminUsername">Admin Username</label>
+                    <input type="text" id="adminUsername" class="form-control" placeholder="Enter your admin username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="adminLoginBtn" class="btn btn-purple btn-block">Admin Login</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="/admin_register.html" class="btn btn-outline-purple btn-block">Admin Registration</a>
+                <a href="/index.html" class="btn btn-secondary btn-block">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>AI Question Generator</strong> — Role-Protected Administrator Access</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

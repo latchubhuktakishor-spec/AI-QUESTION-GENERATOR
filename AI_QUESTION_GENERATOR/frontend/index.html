@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Question Generator — Generate Smarter Question Papers</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/index.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/index.html" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="/teacher_login.html">Teacher Login</a>
+                <a href="/admin_login.html" class="nav-cta">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-inner">
+            <span class="badge-purple auth-badge">College Examination Automation</span>
+            <h1>Generate Smarter Question Papers <span>with AI</span></h1>
+            <p>
+                Create balanced question papers using syllabus information and previous-year examination papers.
+            </p>
+            <div class="hero-buttons">
+                <a href="/teacher_login.html" class="btn btn-primary btn-lg">Teacher Login</a>
+                <a href="/admin_login.html" class="btn btn-outline-purple btn-lg">Admin Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-title">
+            <h2>About This Project</h2>
+            <p>
+                Preparing balanced examination papers manually takes hours. Our system uses rule-based text extraction,
+                keyword matching, and frequency analysis to help teachers build fair, unit-balanced question papers quickly —
+                completely locally with zero paid APIs.
+            </p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="color: var(--primary-blue); margin-bottom: 8px;">For Administrators</h3>
+                <p class="text-muted">
+                    Securely upload syllabus PDFs and previous-year question papers (PDF or TXT).
+                    Review and edit extracted syllabus units (supports any number of units per subject — 4, 5, 6, or more)
+                    and manage all uploaded academic documents in one place.
+                </p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--primary-purple); margin-bottom: 8px;">For Teachers</h3>
+                <p class="text-muted">
+                    Select your college, branch, semester, subject, and total marks.
+                    Preview automatic equal unit-wise marks distribution, choose repeated or mixed previous-year questions,
+                    edit before finalizing, and download a clean, print-ready PDF.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section" style="padding-top: 12px;">
+        <div class="section-title">
+            <h2>Key Features</h2>
+            <p>Built with Python, Flask, SQLite, PyMuPDF, and ReportLab for simple, reliable academic use.</p>
+        </div>
+        <div class="grid-4">
+            <div class="feature-card">
+                <div class="feature-icon blue">1</div>
+                <h3>Syllabus-Based Question Generation</h3>
+                <p>Extracts actual units and topics from uploaded syllabus PDFs and supports different unit counts for every subject.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple">2</div>
+                <h3>Previous-Year Question Analysis</h3>
+                <p>Uses rule-based keyword matching and frequency analysis to identify repeated questions from real uploaded papers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">3</div>
+                <h3>Equal Unit-Wise Marks Distribution</h3>
+                <p>Automatically divides total marks equally across all syllabus units and spreads any remainder marks evenly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple">4</div>
+                <h3>Automatic Question Paper Generation</h3>
+                <p>Builds duplicate-free unit-wise papers with preview, editing, marks validation, and instant ReportLab PDF download.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>
+            <strong>AI Question Generator</strong> — College Hackathon Project &nbsp;|&nbsp;
+            Built with HTML, CSS, JavaScript, Python (Flask), SQLite, PyMuPDF &amp; ReportLab.
+        </p>
+        <p class="mt-1">Note: Question matching and repetition counting use transparent rule-based text analysis (no paid external AI APIs).</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

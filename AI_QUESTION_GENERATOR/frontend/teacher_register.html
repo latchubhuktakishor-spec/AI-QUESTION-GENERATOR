@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration — AI Question Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/index.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/teacher_login.html">Teacher Login</a>
+                <a href="/admin_login.html">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <span class="auth-badge badge-blue">Teacher Account</span>
+            <h1>Create Teacher Account</h1>
+            <p class="subtitle">Register as a teacher to generate and download question papers.</p>
+
+            <div id="alertBox" class="hidden"></div>
+
+            <form id="teacherRegisterForm" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="e.g., Dr. Priya Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="e.g., priya@college.edu" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="3-30 characters (letters, numbers, _)" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Minimum 6 characters" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required autocomplete="new-password">
+                </div>
+                <button type="submit" id="registerBtn" class="btn btn-primary btn-block">Register Teacher Account</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="/teacher_login.html" class="btn btn-outline btn-block">Already have an account? Teacher Login</a>
+                <a href="/index.html" class="btn btn-secondary btn-block">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>AI Question Generator</strong> — Secure Teacher Registration</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

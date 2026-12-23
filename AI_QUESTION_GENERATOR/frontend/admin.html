@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — AI Question Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/admin.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/admin.html" class="active">Admin Dashboard</a>
+                <a href="/admin_register.html">Add Admin</a>
+                <button type="button" class="nav-btn nav-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="alertBox" class="hidden"></div>
+
+        <div class="page-header">
+            <div>
+                <span class="auth-badge badge-purple">Administrator Portal</span>
+                <h1 id="adminWelcomeHeading">Admin Dashboard</h1>
+                <p>Upload syllabus PDFs, review extracted units, upload previous-year papers, and manage stored documents.</p>
+            </div>
+        </div>
+
+        <!-- Admin Stats -->
+        <div class="grid-4 mb-3">
+            <div class="stat-card purple">
+                <div class="stat-label">Subjects</div>
+                <div class="stat-value" id="adminStatSubjects">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Syllabuses</div>
+                <div class="stat-value" id="adminStatSyllabuses">0</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-label">Previous Papers</div>
+                <div class="stat-value" id="adminStatPapers">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Extracted Questions</div>
+                <div class="stat-value" id="adminStatQuestions">0</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="syllabusTab">A. Upload Syllabus</button>
+            <button type="button" class="tab-btn" data-tab="previousPaperTab">B. Upload Previous-Year Papers</button>
+            <button type="button" class="tab-btn" data-tab="manageDocsTab">C. Manage Uploaded Documents</button>
+        </div>
+
+        <!-- SECTION A: UPLOAD SYLLABUS -->
+        <section id="syllabusTab" class="tab-panel active">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Section A: Upload Syllabus PDF</h2>
+                    <span class="text-muted">Supports any number of units per subject (4, 5, 6, etc.)</span>
+                </div>
+                <form id="uploadSyllabusForm">
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="sylCollege">College Name</label>
+                            <input type="text" id="sylCollege" class="form-control" placeholder="e.g., ABC Engineering College" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sylBranch">Branch</label>
+                            <input type="text" id="sylBranch" class="form-control" placeholder="e.g., CSE" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sylAcademicYear">Academic Year</label>
+                            <input type="text" id="sylAcademicYear" class="form-control" placeholder="e.g., 2025-2026" required>
+                        </div>
+                    </div>
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="sylSemester">Semester</label>
+                            <input type="text" id="sylSemester" class="form-control" placeholder="e.g., Sem 3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sylSubjectName">Subject Name</label>
+                            <input type="text" id="sylSubjectName" class="form-control" placeholder="e.g., Python Programming" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sylSubjectCode">Subject Code</label>
+                            <input type="text" id="sylSubjectCode" class="form-control" placeholder="e.g., CS301" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sylFile">Upload Syllabus PDF</label>
+                        <input type="file" id="sylFile" class="form-control" accept=".pdf" required>
+                        <span class="form-hint">Upload a text-based PDF. After extracting with PyMuPDF, you can review and edit every unit and topic before saving.</span>
+                    </div>
+                    <button type="submit" id="uploadSyllabusBtn" class="btn btn-purple">Upload Syllabus</button>
+                </form>
+            </div>
+
+            <!-- Editable Syllabus Review Panel -->
+            <div id="syllabusReviewCard" class="card hidden">
+                <div class="card-header">
+                    <div>
+                        <h3 id="syllabusReviewTitle">Review &amp; Edit Extracted Units</h3>
+                        <p class="text-muted" id="syllabusReviewSubtitle"></p>
+                    </div>
+                    <div class="btn-group">
+                        <a id="openSyllabusPdfLink" href="#" target="_blank" class="btn btn-outline btn-sm hidden">Open Original PDF</a>
+                        <button type="button" id="addUnitBtn" class="btn btn-outline btn-sm">+ Add Unit</button>
+                        <button type="button" id="saveUnitsBtn" class="btn btn-gradient btn-sm">Confirm &amp; Save Syllabus</button>
+                    </div>
+                </div>
+                <div id="syllabusReviewNotes" class="hidden alert alert-warning"></div>
+                <details id="syllabusRawTextDetails" class="hidden mb-2" style="background:#f8fafc;border:1px solid var(--border-light);border-radius:8px;padding:10px 14px;">
+                    <summary style="cursor:pointer;font-weight:600;color:var(--text-dark);">View Extracted PDF Text Preview</summary>
+                    <pre id="syllabusRawTextPre" style="white-space:pre-wrap;font-size:0.84rem;color:var(--text-body);margin-top:8px;max-height:220px;overflow-y:auto;"></pre>
+                </details>
+                <div id="syllabusUnitsEditor"></div>
+            </div>
+        </section>
+
+        <!-- SECTION B: UPLOAD PREVIOUS-YEAR PAPERS -->
+        <section id="previousPaperTab" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Section B: Upload Previous-Year Paper</h2>
+                    <span class="text-muted">Accepts PDF or TXT documents</span>
+                </div>
+                <form id="uploadPaperForm">
+                    <div class="form-group">
+                        <label for="ppExistingSubject">Select Existing Subject (Recommended)</label>
+                        <select id="ppExistingSubject" class="form-control">
+                            <option value="">-- Choose an existing subject or fill details below --</option>
+                        </select>
+                        <span class="form-hint">Selecting an existing subject ensures extracted questions automatically match its syllabus units.</span>
+                    </div>
+
+                    <div id="ppManualDetails">
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label for="ppCollege">College Name</label>
+                                <input type="text" id="ppCollege" class="form-control" placeholder="e.g., ABC Engineering College">
+                            </div>
+                            <div class="form-group">
+                                <label for="ppBranch">Branch</label>
+                                <input type="text" id="ppBranch" class="form-control" placeholder="e.g., CSE">
+                            </div>
+                            <div class="form-group">
+                                <label for="ppSemester">Semester</label>
+                                <input type="text" id="ppSemester" class="form-control" placeholder="e.g., Sem 3">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ppSubjectName">Subject</label>
+                                <input type="text" id="ppSubjectName" class="form-control" placeholder="e.g., Python Programming">
+                            </div>
+                            <div class="form-group">
+                                <label for="ppSubjectCode">Subject Code (optional)</label>
+                                <input type="text" id="ppSubjectCode" class="form-control" placeholder="e.g., CS301">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ppExamYear">Examination Year</label>
+                            <input type="text" id="ppExamYear" class="form-control" placeholder="e.g., 2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ppFile">Upload Previous-Year Paper (PDF or TXT)</label>
+                            <input type="file" id="ppFile" class="form-control" accept=".pdf,.txt" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="uploadPaperBtn" class="btn btn-primary">Upload Previous-Year Paper</button>
+                </form>
+
+                <div id="ppResultBox" class="hidden mt-2"></div>
+            </div>
+        </section>
+
+        <!-- SECTION C: MANAGE UPLOADED DOCUMENTS -->
+        <section id="manageDocsTab" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Section C: Manage Uploaded Documents</h2>
+                    <button type="button" id="refreshDocsBtn" class="btn btn-outline btn-sm">Refresh List</button>
+                </div>
+                <div id="documentsTableContainer" class="table-responsive">
+                    <div class="empty-state">Loading documents...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Document View / Edit Modal (Previous Paper Questions) -->
+    <div id="paperQuestionsModal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width: 960px;">
+            <div class="modal-header">
+                <h3 id="paperModalTitle">Extracted Questions</h3>
+                <button type="button" class="modal-close" data-close-modal="paperQuestionsModal">&times;</button>
+            </div>
+            <div id="paperModalAlert" class="hidden"></div>
+            <div id="paperModalContent"></div>
+            <div class="modal-footer">
+                <a id="openOriginalFileLink" href="#" target="_blank" class="btn btn-outline">Open Original File</a>
+                <button type="button" class="btn btn-secondary" data-close-modal="paperQuestionsModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>AI Question Generator</strong> — Administrator Document Management Panel</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

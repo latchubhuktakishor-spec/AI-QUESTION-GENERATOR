@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login — AI Question Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/index.html" class="logo">
+                <span class="logo-icon">AI</span>
+                <span>AI Question Generator</span>
+            </a>
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/teacher_login.html" class="active">Teacher Login</a>
+                <a href="/admin_login.html">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <span class="auth-badge badge-blue">Teacher Portal</span>
+            <h1>Teacher Login</h1>
+            <p class="subtitle">Sign in to access your dashboard and generate balanced question papers.</p>
+
+            <div id="alertBox" class="hidden"></div>
+
+            <form id="teacherLoginForm" novalidate>
+                <div class="form-group">
+                    <label for="teacherIdentifier">Email or Username</label>
+                    <input type="text" id="teacherIdentifier" class="form-control" placeholder="Enter your email or username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="teacherPassword">Password</label>
+                    <input type="password" id="teacherPassword" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="/teacher_register.html" class="btn btn-outline btn-block">Create Teacher Account</a>
+                <a href="/index.html" class="btn btn-secondary btn-block">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>AI Question Generator</strong> — Separate Teacher &amp; Administrator Authentication</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
