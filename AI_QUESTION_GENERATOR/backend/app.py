@@ -40,6 +40,7 @@ from database import (
     BASE_DIR,
     DATABASE_DIR,
     GENERATED_PAPERS_DIR,
+    IS_VERCEL,
     PAPERS_UPLOAD_DIR,
     SYLLABUS_UPLOAD_DIR,
     ensure_directories,
@@ -74,6 +75,12 @@ def load_or_create_secret_key():
     env_key = os.environ.get("SECRET_KEY")
     if env_key:
         return env_key
+    # On Vercel serverless, avoid random per-container keys so sessions stay consistent.
+    if IS_VERCEL:
+        import hashlib
+        seed = os.environ.get("VERCEL_PROJECT_ID") or os.environ.get("VERCEL_URL") or "aiqg-vercel"
+        print("[WARN] SECRET_KEY env var not set on Vercel. Set SECRET_KEY in Vercel Project Settings.")
+        return hashlib.sha256(f"aiqg-fallback-{seed}".encode("utf-8")).hexdigest()
     ensure_directories()
     key_file = os.path.join(DATABASE_DIR, ".secret_key")
     if os.path.exists(key_file):
@@ -82,8 +89,11 @@ def load_or_create_secret_key():
             if key:
                 return key
     key = secrets.token_hex(32)
-    with open(key_file, "w", encoding="utf-8") as f:
-        f.write(key)
+    try:
+        with open(key_file, "w", encoding="utf-8") as f:
+            f.write(key)
+    except OSError as exc:
+        print(f"[WARN] Could not persist .secret_key ({exc}); using ephemeral key.")
     return key
 
 
@@ -92,13 +102,14 @@ def create_app(test_config=None):
     app = Flask(__name__, static_folder=None)
 
     app.config["SECRET_KEY"] = load_or_create_secret_key()
-    app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB upload limit
-    # Session cookie settings suited for local HTTP development
+    # Vercel serverless functions have a 4.5 MB request body limit
+    app.config["MAX_CONTENT_LENGTH"] = (4 if IS_VERCEL else 16) * 1024 * 1024
+    # Session cookie settings: HTTPS-only on Vercel, HTTP allowed for local development
     app.config["SESSION_COOKIE_NAME"] = "aiqg_session"
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-    app.config["SESSION_COOKIE_SECURE"] = False
-    app.config["DB_PATH"] = None  # Uses default database/questions.db
+    app.config["SESSION_COOKIE_SECURE"] = IS_VERCEL
+    app.config["DB_PATH"] = None  # Uses default database/questions.db (or /tmp/aiqg/... on Vercel)
 
     if test_config:
         app.config.update(test_config)
@@ -225,7 +236,8 @@ def create_app(test_config=None):
 
     @app.errorhandler(413)
     def handle_file_too_large(_error):
-        return jsonify({"error": "File is too large. Maximum allowed size is 16 MB."}), 413
+        limit_mb = 4 if IS_VERCEL else 16
+        return jsonify({"error": f"File is too large. Maximum allowed size is {limit_mb} MB."}), 413
 
     @app.errorhandler(404)
     def handle_not_found(_error):
@@ -1204,10 +1216,19 @@ def create_app(test_config=None):
 
             if not row:
                 return jsonify({"error": "Document not found."}), 404
-            if not row["file_path"] or not os.path.exists(row["file_path"]):
+
+            target_path = row["file_path"]
+            if (not target_path or not os.path.exists(target_path)) and target_path:
+                # Fallback to bundled uploads/ directory on Vercel for pre-committed files
+                subfolder = "syllabus" if doc_type == "syllabus" else "previous_papers"
+                fallback_path = os.path.join(BASE_DIR, "uploads", subfolder, os.path.basename(target_path))
+                if os.path.exists(fallback_path):
+                    target_path = fallback_path
+
+            if not target_path or not os.path.exists(target_path):
                 return jsonify({"error": "File is missing on disk."}), 404
 
-            return send_file(row["file_path"], as_attachment=False, download_name=row["file_name"])
+            return send_file(target_path, as_attachment=False, download_name=row["file_name"])
         finally:
             conn.close()
 

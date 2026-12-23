@@ -5,22 +5,38 @@ All tables use proper foreign key relationships to keep data organized.
 """
 
 import os
+import shutil
 import sqlite3
+import tempfile
 
 # Project root directory (one level above backend/)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATABASE_DIR = os.path.join(BASE_DIR, "database")
+
+# Detect serverless read-only environments such as Vercel.
+# On Vercel (Linux), tempfile.gettempdir() resolves to /tmp (the only writable directory).
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+WRITABLE_BASE_DIR = os.path.join(tempfile.gettempdir(), "aiqg") if IS_VERCEL else BASE_DIR
+
+BUNDLED_DB_PATH = os.path.join(BASE_DIR, "database", "questions.db")
+DATABASE_DIR = os.path.join(WRITABLE_BASE_DIR, "database")
 DB_PATH = os.path.join(DATABASE_DIR, "questions.db")
 
-SYLLABUS_UPLOAD_DIR = os.path.join(BASE_DIR, "uploads", "syllabus")
-PAPERS_UPLOAD_DIR = os.path.join(BASE_DIR, "uploads", "previous_papers")
-GENERATED_PAPERS_DIR = os.path.join(BASE_DIR, "generated_papers")
+SYLLABUS_UPLOAD_DIR = os.path.join(WRITABLE_BASE_DIR, "uploads", "syllabus")
+PAPERS_UPLOAD_DIR = os.path.join(WRITABLE_BASE_DIR, "uploads", "previous_papers")
+GENERATED_PAPERS_DIR = os.path.join(WRITABLE_BASE_DIR, "generated_papers")
 
 
 def ensure_directories():
-    """Make sure all required project folders exist."""
+    """Make sure all required writable project folders exist."""
     for folder in (DATABASE_DIR, SYLLABUS_UPLOAD_DIR, PAPERS_UPLOAD_DIR, GENERATED_PAPERS_DIR):
         os.makedirs(folder, exist_ok=True)
+
+    # On Vercel cold starts, seed /tmp/aiqg/database/questions.db from the bundled DB if present.
+    if IS_VERCEL and os.path.exists(BUNDLED_DB_PATH) and not os.path.exists(DB_PATH):
+        try:
+            shutil.copy2(BUNDLED_DB_PATH, DB_PATH)
+        except OSError as exc:
+            print(f"[DB WARN] Could not seed /tmp database from bundle: {exc}")
 
 
 def get_db_connection(db_path=None):
