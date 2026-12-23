@@ -108,11 +108,19 @@ Required packages in `requirements.txt`:
 
 ## How to Run the Application
 
-From the `AI_QUESTION_GENERATOR` folder, run:
+From the `AI_QUESTION_GENERATOR` folder, run either:
+
+```powershell
+python app.py
+```
+
+or:
 
 ```powershell
 python backend/app.py
 ```
+
+*(A thin root-level `app.py` wrapper exposes the Flask `app` instance from `backend/app.py` so `flask run` and hosting tools detect the entrypoint automatically.)*
 
 Wait until you see:
 
